@@ -123,7 +123,7 @@ function ContactSection({ darkMode }) {
   }
 
   return (
-    <section id="contact" className="relative py-24 md:py-40 overflow-hidden">
+    <section id="contact" className="relative py-16 md:py-24 lg:py-40 overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 overflow-hidden opacity-5">
         <div className="absolute inset-0" style={{
@@ -133,25 +133,25 @@ function ContactSection({ darkMode }) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={ref}>
-        {/* Header */}
+        {/* Header - Responsive */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-20"
+          className="text-center mb-12 md:mb-16 lg:mb-20"
         >
-          <div className="inline-flex items-center gap-3 mb-4">
-            <MessageSquare className={`w-8 h-8 ${darkMode ? 'text-blue-400' : 'text-blue-600'}`} />
-            <span className={`font-mono text-sm tracking-wider ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>
+          <div className="inline-flex items-center gap-2 md:gap-3 mb-3 md:mb-4">
+            <MessageSquare className={`w-6 h-6 md:w-8 md:h-8 ${darkMode ? 'text-blue-400' : 'text-blue-600'}`} />
+            <span className={`font-mono text-xs md:text-sm tracking-wider ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>
               0x04 // GET_IN_TOUCH
             </span>
           </div>
           
-          <h2 className={`text-5xl md:text-7xl font-bold mb-6 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+          <h2 className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-4 md:mb-6 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
             <span className="relative">
               <span className="relative z-10">Contact Me</span>
               <motion.span
-                className={`absolute -bottom-2 left-0 h-3 w-full ${
+                className={`absolute -bottom-1 md:-bottom-2 left-0 h-2 md:h-3 w-full ${
                   darkMode ? 'bg-gradient-to-r from-blue-500/30 to-cyan-500/30' : 'bg-gradient-to-r from-blue-400/30 to-cyan-400/30'
                 }`}
                 initial={{ width: 0 }}
@@ -161,13 +161,14 @@ function ContactSection({ darkMode }) {
             </span>
           </h2>
           
-          <p className={`text-xl max-w-3xl mx-auto ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+          <p className={`text-base sm:text-lg md:text-xl max-w-2xl mx-auto px-4 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
             Let's collaborate on your next project. I'm just a message away!
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
-          {/* Contact Form */}
+        {/* Main Content - Responsive Grid */}
+        <div className="grid lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 xl:gap-24">
+          {/* Contact Form - Responsive Padding */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -175,16 +176,16 @@ function ContactSection({ darkMode }) {
             className="relative"
           >
             {/* Form Card */}
-            <div className={`p-8 rounded-3xl ${
+            <div className={`p-6 sm:p-8 rounded-2xl md:rounded-3xl ${
               darkMode 
                 ? 'bg-slate-900/80 border border-slate-800' 
                 : 'bg-white/90 border border-gray-200'
-            } shadow-2xl`}>
-              <h3 className={`text-2xl font-bold mb-8 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+            } shadow-xl md:shadow-2xl`}>
+              <h3 className={`text-xl md:text-2xl font-bold mb-6 md:mb-8 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
                 Send a Message
               </h3>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
                 <div>
                   <label className={`block text-sm font-medium mb-2 ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
                     Your Name
@@ -194,11 +195,11 @@ function ContactSection({ darkMode }) {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     required
-                    className={`w-full px-4 py-3 rounded-xl border transition-all duration-200 ${
+                    className={`w-full px-4 py-3 rounded-lg md:rounded-xl border transition-all duration-200 ${
                       darkMode 
                         ? 'bg-slate-800 border-slate-700 text-white placeholder-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20' 
                         : 'bg-white border-gray-300 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20'
-                    } outline-none`}
+                    } outline-none text-sm md:text-base`}
                     placeholder="Enter your name"
                   />
                 </div>
@@ -212,11 +213,11 @@ function ContactSection({ darkMode }) {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
-                    className={`w-full px-4 py-3 rounded-xl border transition-all duration-200 ${
+                    className={`w-full px-4 py-3 rounded-lg md:rounded-xl border transition-all duration-200 ${
                       darkMode 
                         ? 'bg-slate-800 border-slate-700 text-white placeholder-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20' 
                         : 'bg-white border-gray-300 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20'
-                    } outline-none`}
+                    } outline-none text-sm md:text-base`}
                     placeholder="you@example.com"
                   />
                 </div>
@@ -229,12 +230,12 @@ function ContactSection({ darkMode }) {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     required
-                    rows={5}
-                    className={`w-full px-4 py-3 rounded-xl border transition-all duration-200 resize-none ${
+                    rows={4}
+                    className={`w-full px-4 py-3 rounded-lg md:rounded-xl border transition-all duration-200 resize-none ${
                       darkMode 
                         ? 'bg-slate-800 border-slate-700 text-white placeholder-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20' 
                         : 'bg-white border-gray-300 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20'
-                    } outline-none`}
+                    } outline-none text-sm md:text-base`}
                     placeholder="Tell me about your project, ideas, or questions..."
                   />
                 </div>
@@ -244,7 +245,7 @@ function ContactSection({ darkMode }) {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className={`p-4 rounded-xl flex items-center gap-3 ${
+                    className={`p-3 md:p-4 rounded-lg md:rounded-xl flex items-center gap-2 md:gap-3 ${
                       formStatus.success
                         ? darkMode 
                           ? 'bg-green-500/10 border border-green-500/30' 
@@ -255,11 +256,11 @@ function ContactSection({ darkMode }) {
                     }`}
                   >
                     {formStatus.success ? (
-                      <CheckCircle className={`w-5 h-5 ${darkMode ? 'text-green-400' : 'text-green-600'}`} />
+                      <CheckCircle className={`w-4 h-4 md:w-5 md:h-5 ${darkMode ? 'text-green-400' : 'text-green-600'}`} />
                     ) : (
-                      <AlertCircle className={`w-5 h-5 ${darkMode ? 'text-red-400' : 'text-red-600'}`} />
+                      <AlertCircle className={`w-4 h-4 md:w-5 md:h-5 ${darkMode ? 'text-red-400' : 'text-red-600'}`} />
                     )}
-                    <span className={`text-sm ${formStatus.success ? (darkMode ? 'text-green-300' : 'text-green-700') : (darkMode ? 'text-red-300' : 'text-red-700')}`}>
+                    <span className={`text-xs md:text-sm ${formStatus.success ? (darkMode ? 'text-green-300' : 'text-green-700') : (darkMode ? 'text-red-300' : 'text-red-700')}`}>
                       {formStatus.message}
                     </span>
                   </motion.div>
@@ -270,7 +271,7 @@ function ContactSection({ darkMode }) {
                   disabled={formStatus.submitting}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className={`w-full py-4 font-semibold rounded-xl transition-all duration-200 flex items-center justify-center gap-2 ${
+                  className={`w-full py-3 md:py-4 font-semibold rounded-lg md:rounded-xl transition-all duration-200 flex items-center justify-center gap-2 text-sm md:text-base ${
                     formStatus.submitting
                       ? darkMode 
                         ? 'bg-gray-700 text-gray-400 cursor-not-allowed' 
@@ -280,12 +281,12 @@ function ContactSection({ darkMode }) {
                 >
                   {formStatus.submitting ? (
                     <>
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <div className="w-4 h-4 md:w-5 md:h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                       <span>Sending...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-5 h-5" />
+                      <Send className="w-4 h-4 md:w-5 md:h-5" />
                       <span>Send Message</span>
                     </>
                   )}
@@ -294,19 +295,19 @@ function ContactSection({ darkMode }) {
             </div>
           </motion.div>
 
-          {/* Contact Info & Social */}
+          {/* Contact Info & Social - Responsive */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="space-y-10"
+            className="space-y-8 md:space-y-10"
           >
             {/* Contact Info Cards */}
             <div>
-              <h3 className={`text-2xl font-bold mb-6 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+              <h3 className={`text-xl md:text-2xl font-bold mb-4 md:mb-6 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
                 Direct Contact
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-3 md:space-y-4">
                 {contactInfo.map((item, index) => (
                   <motion.div
                     key={item.label}
@@ -314,29 +315,29 @@ function ContactSection({ darkMode }) {
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.4, delay: 0.4 + index * 0.1 }}
                     whileHover={{ scale: 1.02, x: 5 }}
-                    className={`p-5 rounded-2xl border transition-all duration-200 ${
+                    className={`p-4 md:p-5 rounded-xl md:rounded-2xl border transition-all duration-200 ${
                       darkMode 
                         ? 'bg-slate-900/50 border-slate-800 hover:border-blue-500/50' 
                         : 'bg-white/80 border-gray-200 hover:border-blue-400/50'
                     } cursor-pointer`}
                     onClick={() => item.copyable && copyToClipboard(item.value)}
                   >
-                    <div className="flex items-center gap-4">
-                      <div className={`p-3 rounded-xl ${
+                    <div className="flex items-center gap-3 md:gap-4">
+                      <div className={`p-2 md:p-3 rounded-lg md:rounded-xl ${
                         darkMode ? 'bg-blue-500/20' : 'bg-blue-100'
                       }`}>
-                        <item.icon className={`w-6 h-6 ${darkMode ? 'text-blue-400' : 'text-blue-600'}`} />
+                        <item.icon className={`w-4 h-4 md:w-6 md:h-6 ${darkMode ? 'text-blue-400' : 'text-blue-600'}`} />
                       </div>
-                      <div className="flex-1">
-                        <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                      <div className="flex-1 min-w-0">
+                        <p className={`text-xs md:text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                           {item.label}
                         </p>
-                        <p className={`font-medium ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+                        <p className={`font-medium text-sm md:text-base truncate ${darkMode ? 'text-white' : 'text-slate-900'}`}>
                           {item.value}
                         </p>
                       </div>
                       {item.copyable && (
-                        <span className={`text-xs px-2 py-1 rounded ${
+                        <span className={`text-xs px-2 py-1 rounded hidden sm:inline-block ${
                           darkMode ? 'text-gray-400 bg-slate-800' : 'text-gray-500 bg-gray-100'
                         }`}>
                           Click to copy
@@ -348,12 +349,12 @@ function ContactSection({ darkMode }) {
               </div>
             </div>
 
-            {/* Social Links */}
+            {/* Social Links - Fully Responsive Grid */}
             <div>
-              <h3 className={`text-2xl font-bold mb-6 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+              <h3 className={`text-xl md:text-2xl font-bold mb-4 md:mb-6 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
                 Connect Online
               </h3>
-              <div className="flex flex-wrap gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4">
                 {socialLinks.map((social, index) => (
                   <motion.a
                     key={social.label}
@@ -363,37 +364,43 @@ function ContactSection({ darkMode }) {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : {}}
                     transition={{ duration: 0.3, delay: 0.6 + index * 0.1 }}
-                    whileHover={{ scale: 1.05, y: -3 }}
+                    whileHover={{ scale: 1.05, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    className={`p-4 rounded-xl border flex flex-col items-center gap-2 transition-all duration-200 ${
+                    className={`p-3 md:p-4 rounded-xl border flex flex-col items-center gap-2 transition-all duration-200 ${
                       darkMode 
                         ? 'bg-slate-900/50 border-slate-800 hover:bg-slate-800' 
                         : 'bg-white/80 border-gray-200 hover:bg-gray-100'
                     } ${social.color}`}
                   >
-                    <social.icon className="w-6 h-6" />
-                    <span className="text-xs font-medium">{social.label}</span>
+                    <social.icon className="w-5 h-5 md:w-6 md:h-6" />
+                    <span className="text-xs font-medium text-center">{social.label}</span>
                   </motion.a>
                 ))}
               </div>
             </div>
 
-            {/* Response Time */}
-            <div className={`p-6 rounded-2xl ${
+            {/* Response Time - Responsive */}
+            <div className={`p-4 md:p-6 rounded-xl md:rounded-2xl ${
               darkMode 
                 ? 'bg-gradient-to-r from-blue-900/20 to-cyan-900/20 border border-blue-800/30' 
                 : 'bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-200'
             }`}>
-              <h4 className={`font-bold mb-2 ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>
-                ⚡ Quick Response
-              </h4>
-              <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-lg md:text-xl">⚡</span>
+                <h4 className={`font-bold ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>
+                  Quick Response
+                </h4>
+              </div>
+              <p className={`text-xs md:text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
                 I typically respond within 24 hours. For urgent matters, 
                 feel free to use the phone number above.
               </p>
             </div>
           </motion.div>
         </div>
+
+        {/* Bottom Spacing for Mobile */}
+        <div className="h-8 md:h-12 lg:h-0"></div>
       </div>
     </section>
   )
