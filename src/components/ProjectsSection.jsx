@@ -11,16 +11,16 @@ const projects = [
     github: 'https://github.com/aymanekaidi161-prog/react-ecommerce-portfolio',
     live: 'https://react-ecommerce-portfolio.vercel.app/',
     featured: true,
-    status: 'live' 
+    status: 'live'
   },
   {
-    title: 'AI-Powered E-Commerce',
-    description: 'Smart shopping platform with personalized recommendations using machine learning algorithms.',
-    tags: ['React', 'Python', 'MongoDB', 'TensorFlow'],
-    github: '#',
-    live: '#',
+    title: 'Kanban Task Board',
+    description: 'Interactive Trello-clone featuring Drag & Drop task management, column organization, and Local Storage persistence.',
+    tags: ['React', 'Drag & Drop', 'Local Storage', 'Vercel'],
+    github: 'https://github.com/aymanekaidi161-prog/Aymanekaidi.git',
+    live: 'https://react-kanban-omega.vercel.app/',
     featured: true,
-    status: 'coming-soon'
+    status: 'live'
   },
   {
     title: 'Collaborative Code Editor',
@@ -41,15 +41,6 @@ const projects = [
     status: 'coming-soon'
   },
   {
-    title: 'Task Management Tool',
-    description: 'Collaborative project management tool with drag-and-drop and team features.',
-    tags: ['React', 'TypeScript', 'Firebase', 'Tailwind'],
-    github: '#',
-    live: '#',
-    featured: false,
-    status: 'coming-soon'
-  },
-  {
     title: 'Weather Dashboard',
     description: 'Beautiful weather app with location-based forecasts and data visualization.',
     tags: ['React', 'Chart.js', 'OpenWeather API'],
@@ -57,8 +48,9 @@ const projects = [
     live: '#',
     featured: false,
     status: 'coming-soon'
-  },
-]
+  }
+];
+
 
 function ProjectsSection({ darkMode }) {
   const ref = useRef(null)

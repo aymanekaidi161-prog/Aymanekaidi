@@ -72,7 +72,7 @@ function ContactSection({ darkMode }) {
     { 
       icon: Mail, 
       label: 'Email', 
-      value: 'aymanekaidi161@gmail.com', 
+      value: 'aymanekaidi02@gmail.com', 
       href: 'mailto:aymanekaidi161@gmail.com',
       copyable: true
     },
