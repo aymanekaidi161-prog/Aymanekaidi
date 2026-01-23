@@ -2,7 +2,17 @@ import { motion, useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { ExternalLink, Github, Folder, Star, Construction, Sparkles, ChevronDown } from 'lucide-react'
 
+
 const projects = [
+  {
+    title: 'Mini E-Commerce Store',
+    description: 'A fully functional React shop with Cart, Real API data, Search, and Toast Notifications.',
+    tags: ['React', 'Context API', 'Axios', 'Vercel'],
+    github: 'https://github.com/aymanekaidi161-prog/react-ecommerce-portfolio',
+    live: 'https://react-ecommerce-portfolio.vercel.app/',
+    featured: true,
+    status: 'live' 
+  },
   {
     title: 'AI-Powered E-Commerce',
     description: 'Smart shopping platform with personalized recommendations using machine learning algorithms.',
@@ -28,15 +38,6 @@ const projects = [
     github: '#',
     live: '#',
     featured: true,
-    status: 'coming-soon'
-  },
-  {
-    title: 'E-Commerce Platform',
-    description: 'Full-stack e-commerce solution with payment integration and inventory management.',
-    tags: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
-    github: '#',
-    live: '#',
-    featured: false,
     status: 'coming-soon'
   },
   {
@@ -90,7 +91,7 @@ function ProjectsSection({ darkMode }) {
               0x03 // PROJECT_PORTFOLIO
             </span>
           </div>
-          
+
           <h2 className={`text-5xl md:text-7xl font-bold mb-6 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
             <span className="relative">
               <span className="relative z-10">Featured Projects</span>
@@ -104,7 +105,7 @@ function ProjectsSection({ darkMode }) {
               />
             </span>
           </h2>
-          
+
           <p className={`text-xl max-w-3xl mx-auto ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
             A showcase of innovative solutions and creative implementations
           </p>
@@ -129,7 +130,8 @@ function ProjectsSection({ darkMode }) {
               <div className={`aspect-video relative overflow-hidden ${
                 darkMode ? 'bg-gradient-to-br from-slate-800 to-slate-900' : 'bg-gradient-to-br from-gray-100 to-gray-200'
               }`}>
-                {/* Placeholder */}
+                
+                {/* Placeholder or Image Logic */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-6">
                   <Folder className={`w-16 h-16 mb-4 ${darkMode ? 'text-blue-500/40' : 'text-blue-400/50'}`} />
                   <div className={`text-center ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
@@ -150,36 +152,10 @@ function ProjectsSection({ darkMode }) {
                           In Development
                         </p>
                         <div className="flex gap-3 justify-center">
-                          <motion.a
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                              darkMode 
-                                ? 'bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 border border-blue-500/30' 
-                                : 'bg-blue-100 text-blue-600 hover:bg-blue-200 border border-blue-200'
-                            }`}
-                            href={project.github}
-                          >
-                            <span className="flex items-center gap-2">
-                              <Github className="w-4 h-4" />
-                              View Code
-                            </span>
-                          </motion.a>
-                          <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all cursor-not-allowed ${
-                              darkMode 
-                                ? 'bg-gray-800/50 text-gray-400 border border-gray-700/50' 
-                                : 'bg-gray-100 text-gray-500 border border-gray-300'
-                            }`}
-                            disabled
-                          >
-                            <span className="flex items-center gap-2">
-                              <ExternalLink className="w-4 h-4" />
-                              Coming Soon
-                            </span>
-                          </motion.button>
+                           {/* Coming Soon Buttons */}
+                          <button disabled className={`px-4 py-2 rounded-lg text-sm font-medium cursor-not-allowed ${darkMode ? 'bg-gray-800 text-gray-400' : 'bg-gray-100 text-gray-500'}`}>
+                            Processing...
+                          </button>
                         </div>
                       </>
                     ) : (
@@ -198,6 +174,7 @@ function ProjectsSection({ darkMode }) {
                                 : 'bg-blue-100 text-blue-600 hover:bg-blue-200 border border-blue-200'
                             }`}
                             href={project.github}
+                            target="_blank" rel="noopener noreferrer"
                           >
                             <span className="flex items-center gap-2">
                               <Github className="w-4 h-4" />
@@ -213,6 +190,7 @@ function ProjectsSection({ darkMode }) {
                                 : 'bg-green-100 text-green-600 hover:bg-green-200 border border-green-200'
                             }`}
                             href={project.live}
+                            target="_blank" rel="noopener noreferrer"
                           >
                             <span className="flex items-center gap-2">
                               <ExternalLink className="w-4 h-4" />
@@ -225,7 +203,7 @@ function ProjectsSection({ darkMode }) {
                   </div>
                 </div>
 
-                {/* Status Badge - Only show if coming soon */}
+                {/* Status Badge */}
                 {project.status === 'coming-soon' && (
                   <div className="absolute top-4 right-4">
                     <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium ${
@@ -256,15 +234,13 @@ function ProjectsSection({ darkMode }) {
 
               {/* Project Info */}
               <div className="p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className={`text-xl font-bold ${darkMode ? 'text-white' : 'text-slate-900'}`}>
-                    {project.title}
-                  </h3>
-                </div>
+                <h3 className={`text-xl font-bold mb-2 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+                  {project.title}
+                </h3>
                 <p className={`text-sm mb-6 leading-relaxed ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
                   {project.description}
                 </p>
-                
+
                 {/* Tech Stack */}
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
@@ -280,36 +256,12 @@ function ProjectsSection({ darkMode }) {
                     </span>
                   ))}
                 </div>
-
-                {/* Progress Indicator - Only for coming soon projects */}
-                {project.status === 'coming-soon' && (
-                  <div className="mt-6">
-                    <div className={`h-1 rounded-full overflow-hidden ${
-                      darkMode ? 'bg-slate-700' : 'bg-gray-200'
-                    }`}>
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={isInView ? { width: '65%' } : {}}
-                        transition={{ duration: 1.5, delay: 0.5 + index * 0.1 }}
-                        className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-500"
-                      />
-                    </div>
-                    <div className="flex justify-between mt-2">
-                      <span className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                        Development
-                      </span>
-                      <span className={`text-xs font-medium ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>
-                        65%
-                      </span>
-                    </div>
-                  </div>
-                )}
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Show More/Less Button */}
+        {/* Show More Button */}
         {projects.length > 3 && (
           <motion.div
             initial={{ opacity: 0 }}
@@ -339,49 +291,6 @@ function ProjectsSection({ darkMode }) {
             </motion.button>
           </motion.div>
         )}
-
-        {/* Development Notice */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className={`mt-16 p-6 rounded-2xl text-center ${
-            darkMode 
-              ? 'bg-slate-900/50 border border-slate-800' 
-              : 'bg-white/50 border border-gray-200'
-          }`}
-        >
-          <p className={`${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-            <span className={`font-medium ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>Note:</span>{' '}
-            Some projects are currently under development. I'm constantly working on new ideas and improvements!
-          </p>
-        </motion.div>
-      </div>
-
-      {/* Floating Elements */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <motion.div
-            key={i}
-            animate={{
-              y: [0, -20, 0],
-              rotate: [0, 180, 360],
-            }}
-            transition={{
-              duration: 5 + i,
-              repeat: Infinity,
-              ease: "linear",
-              delay: i * 0.8,
-            }}
-            className={`absolute ${i % 2 === 0 ? 'text-blue-500/10' : 'text-cyan-500/10'}`}
-            style={{
-              left: `${10 + i * 15}%`,
-              top: `${15 + i * 10}%`,
-            }}
-          >
-            <Folder className="w-6 h-6" />
-          </motion.div>
-        ))}
       </div>
     </section>
   )
